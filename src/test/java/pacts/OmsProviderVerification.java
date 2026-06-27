@@ -9,11 +9,23 @@ import au.com.dius.pact.provider.junitsupport.loader.PactBroker;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.TestTemplate;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.RegisterExtension;
+
+import com.github.tomakehurst.wiremock.junit5.WireMockExtension;
+import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.options;
+import static com.github.tomakehurst.wiremock.client.WireMock.*;
+
  
  
 @Provider("oms-provider")
 @PactBroker(url = "http://localhost:9292")
 public class OmsProviderVerification {
+    @RegisterExtension
+    private static final WireMockExtension wireMock =
+            WireMockExtension.newInstance()
+                    .options(options().port(4010))
+                    .build();
+
     @SuppressWarnings("JUnitMalformedDeclaration")
     @BeforeEach
     void setup(PactVerificationContext context){
@@ -28,6 +40,16 @@ public class OmsProviderVerification {
  
     @State("Order 123 exists")
     void isOrderExists(){
+        wireMock.stubFor(get(urlEqualTo("/orders/1"))
+                .willReturn(aResponse()
+                        .withStatus(200)
+                        .withHeader("Content-Type", "application/json")
+                        .withBody("""
+                        {
+                          "id": 1,
+                          "status": "CONFIRMED"
+                        }
+                        """)));
     }
 
     @State("Sku-9 has stock")
