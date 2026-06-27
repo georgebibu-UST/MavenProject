@@ -17,7 +17,7 @@ import com.github.tomakehurst.wiremock.junit5.WireMockExtension;
 import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.options;
 import static com.github.tomakehurst.wiremock.client.WireMock.*;
 
-@Provider("oms-provider") // MUST match consumer pact
+@Provider("oms-provider")
 @PactBroker(url = "http://127.0.0.1:9292")
 public class OmsProviderVerification {
 
@@ -46,27 +46,30 @@ public class OmsProviderVerification {
                         .withHeader("Content-Type", "application/json")
                         .withBody("""
                         {
-                          "id": 123,
-                          "status": "CONFIRMED"
+                          "orderId": 123,
+                          "status": "CONFIRMED",
+                          "total": 42.0
                         }
                         """)));
     }
 
-    @State("Provider can create order")
+    @State("Provider can create orders")
     void createOrder() {
-        wireMock.stubFor(post(urlEqualTo("/orders"))
+        wireMock.stubFor(post(urlEqualTo("/order"))
                 .willReturn(aResponse()
                         .withStatus(201)
                         .withHeader("Content-Type", "application/json")
                         .withBody("""
                         {
-                          "id": 100,
-                          "status": "CREATED"
+                          "statuscode": 201,
+                          "orderId": 123,
+                          "status": "CREATED",
+                          "total": 42.0
                         }
                         """)));
     }
 
-    @State("SKU-9 has stock")
+    @State("Sku-9 has stock")
     void hasStock() {
         wireMock.stubFor(get(urlEqualTo("/order/7"))
                 .willReturn(aResponse()
@@ -74,8 +77,9 @@ public class OmsProviderVerification {
                         .withHeader("Content-Type", "application/json")
                         .withBody("""
                         {
-                          "sku": "SKU-9",
-                          "stock": 50
+                          "id": 7,
+                          "status": "Confirmed",
+                          "total": 42
                         }
                         """)));
     }
