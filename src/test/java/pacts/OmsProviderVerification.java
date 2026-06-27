@@ -40,7 +40,7 @@ public class OmsProviderVerification {
 
     @State("Order 123 exists")
     void isOrderExists() {
-        wireMock.stubFor(get(urlEqualTo("/orders/123"))
+        wireMock.stubFor(get(urlEqualTo("/order/123"))
                 .willReturn(aResponse()
                         .withStatus(200)
                         .withHeader("Content-Type", "application/json")
@@ -68,7 +68,7 @@ public class OmsProviderVerification {
 
     @State("SKU-9 has stock")
     void hasStock() {
-        wireMock.stubFor(get(urlEqualTo("/inventory/SKU-9"))
+        wireMock.stubFor(get(urlEqualTo("/order/7"))
                 .willReturn(aResponse()
                         .withStatus(200)
                         .withHeader("Content-Type", "application/json")
