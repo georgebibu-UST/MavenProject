@@ -1,0 +1,23 @@
+{
+    "$schema": "https://json-schema.org/draft-04/schema#",
+    "type": "object",
+    "required": ["id", "name", "category", "price", "stock"],
+    "properties": {
+        "id": {"type": "integer", "minimum": 1},
+        "name": {"type": "string", "minLength": 1},
+        "category": {
+            "type": "string",
+            "enum": ["Footwear", "Bags", "Electronics", "Fitness", "Apparel", "Workspace", "Grocery", "Home", "Beauty"]
+        },
+        "price": {"type": "integer", "minimum": 0},
+        "stock": {"type": "integer", "minimum": 0},
+        "brand": {"type": "string"},
+        "sku": {"type": "string"},
+        "summary": {"type": "string"},
+        "tags": {
+            "type": "array",
+            "items": {"type": "string"}
+        }
+    },
+    "additionalProperties": true
+}
